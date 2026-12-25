@@ -47,10 +47,11 @@ class _QuickplayState extends State<Quickplay> {
       return;
     }
 
-    const apiKey = "AIzaSyAjZU_oxhqo7zGCsrRaZGREBusWT-gEKps";
+    //const apiKey = "AIzaSyAjZU_oxhqo7zGCsrRaZGREBusWT-gEKps";
+    const apiKey = "AIzaSyAaVvt60lSAGbrhwGma65y9hKFN7gaxdH4";
 
     final url = Uri.parse(
-        'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=$apiKey');
+        'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=$apiKey');
 
     final prompt =
         "Write $_selectedQuestions $_selectedDifficulty quiz questions about ${_content.text}\nIn the given format\n[Question_no]: [Question]\nA. [option a]\nB. [option b]\nC. [option c]\nD. [option d]\nAnswer: [answer option (A,B,C,D)]";
@@ -74,11 +75,13 @@ class _QuickplayState extends State<Quickplay> {
 
       if (response.statusCode == 200) {
         final responseBody = jsonDecode(response.body);
-        final String str = responseBody['candidates'][0]['content']['parts'][0]['text'];
+        final String str =
+            responseBody['candidates'][0]['content']['parts'][0]['text'];
 
         if (str.isEmpty || !str.contains("1:")) {
           LoadingDialog.hide(context);
-          LoadingDialog.error(context, err: "Question generation failed. Please try again.");
+          LoadingDialog.error(context,
+              err: "Question generation failed. Please try again.");
         } else {
           LoadingDialog.hide(context);
           int index = str.indexOf("1:");
@@ -96,7 +99,8 @@ class _QuickplayState extends State<Quickplay> {
         }
       } else {
         LoadingDialog.hide(context);
-        LoadingDialog.error(context, err: "Error: ${response.statusCode}\n${response.body}");
+        LoadingDialog.error(context,
+            err: "Error: ${response.statusCode}\n${response.body}");
       }
     } catch (e) {
       LoadingDialog.hide(context);

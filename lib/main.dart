@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_gemini/flutter_gemini.dart';
 import 'package:myapp/pages/homepage.dart';
 
 void main() async {
-  Gemini.init(apiKey: "");
+  WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: ".env");
+
+  final apiKey = dotenv.env['GEMINI_API_KEY'] ?? '';
+  Gemini.init(apiKey: apiKey);
+
   runApp(const MyApp());
 }
 

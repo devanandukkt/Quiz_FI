@@ -9,7 +9,6 @@ import 'package:myapp/themes/dark.dart';
 import 'package:myapp/pages/client/clientscore.dart';
 import 'package:myapp/pages/server/progresslist.dart';
 
-
 class Roomsettings extends StatefulWidget {
   const Roomsettings({super.key});
   static int totalqus = 0;
@@ -29,10 +28,10 @@ class _RoomsettingsState extends State<Roomsettings> {
   final TextEditingController _content = TextEditingController();
   String str =
       '1: Question 1?\nA. BoptionA\nB. 1optionB\nC. 1optionC\nD. 1optionD\nAnswer: D\n\n2: Question2?\nA. 2optionA\nB. 2optionB\nC. 2optionC\nD. 2optionD\nAnswer: C\n\n3: Question3?\nA. 3optionA\nB. 3optionB\nC. 3optionC\nD. 3optionD\nAnswer: A\n\n4: Question 4?\nA. 4optionA\nB. 4optionB\nC. 4optionC\nD. 4optionD\nAnswer: B\n\n5: Question 5?\nA. 5optionA\nB. 5optionB\nC. 5optionC\nD. 5optionD\nAnswer: D';
-  
-final url = Uri.parse(
-        'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=AIzaSyAjZU_oxhqo7zGCsrRaZGREBusWT-gEKps');
-      //"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=AIzaSyDuB9rSKCnjUDhnHZYXS6BBgA8X9miIMiY";  
+
+  final url = Uri.parse(
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=AIzaSyAaVvt60lSAGbrhwGma65y9hKFN7gaxdH4');
+  //"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=AIzaSyDuB9rSKCnjUDhnHZYXS6BBgA8X9miIMiY";
   final header = {'Content-Type': 'application/json'};
 
   getData() async {
@@ -56,9 +55,7 @@ final url = Uri.parse(
       ]
     };
     print(data);
-    await http
-        .post(url, headers: header, body: jsonEncode(data))
-        .then((value) {
+    await http.post(url, headers: header, body: jsonEncode(data)).then((value) {
       if (value.statusCode == 200) {
         var result = jsonDecode(value.body);
         print(result["candidates"][0]["content"]["parts"][0]["text"]);
@@ -77,7 +74,7 @@ final url = Uri.parse(
             .every((sub) => str.contains(sub))) {
           LoadingDialog.hide(context);
           int index = str.indexOf("1:");
-          String strr =index != -1 ? str.substring(index) : "";
+          String strr = index != -1 ? str.substring(index) : "";
 
           Roomsettings.totalqus = int.parse(_selectedQuestions ?? "1");
           S_send('Q$strr|${_selectedQuestions ?? "1"}|$_selectedduration');

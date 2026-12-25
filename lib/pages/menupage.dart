@@ -9,7 +9,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:myapp/themes/dark.dart';
 import 'package:flutter/services.dart';
 
-
 class Menupage extends StatefulWidget {
   const Menupage({super.key});
   @override
@@ -82,47 +81,48 @@ class _MenupageState extends State<Menupage> {
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                             children: [
                               for (int j = 1; j <= 3; j++) ...[
-                          // Loop for columns
-                              GestureDetector(
+                                // Loop for columns
+                                GestureDetector(
                                   onTap: () {
-                              setState(() {
-                                code = i * 3 + j;
-                              });
-                            },
-                            child: Container(
-                              width: 80,
-                              height: 80,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle, // Circular shape
-                                border: Border.all(
-                                  color: (code == i * 3 + j)
-                                      ? ltfg
-                                      : Colors.transparent, // Border color
-                                  width: 3.0, // Border width
+                                    setState(() {
+                                      code = i * 3 + j;
+                                    });
+                                  },
+                                  child: Container(
+                                    width: 80,
+                                    height: 80,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle, // Circular shape
+                                      border: Border.all(
+                                        color: (code == i * 3 + j)
+                                            ? ltfg
+                                            : Colors
+                                                .transparent, // Border color
+                                        width: 3.0, // Border width
+                                      ),
+                                      image: DecorationImage(
+                                        image: AssetImage(
+                                            'assets/images/avatar/${i * 3 + j}.png'), // Replace with your image path
+                                        fit: BoxFit
+                                            .cover, // Ensure the image covers the circle
+                                      ),
+                                    ),
+                                  ),
                                 ),
-                                image: DecorationImage(
-                                  image: AssetImage(
-                                      'assets/images/avatar/${i * 3 + j}.png'), // Replace with your image path
-                                  fit: BoxFit
-                                      .cover, // Ensure the image covers the circle
-                                ),
-                              ),
-                            ),
+                                if (j != 3)
+                                  const SizedBox(
+                                    width: 10,
+                                  ),
+                              ],
+                            ],
                           ),
-                          if (j != 3)
+                          if (i != 3)
                             const SizedBox(
-                              width: 10,
+                              height: 10,
                             ),
                         ],
                       ],
                     ),
-                    if (i != 3)
-                      const SizedBox(
-                        height: 10,
-                      ),
-                  ],
-                ],
-              ),
                   ),
                 ],
               ),
@@ -205,8 +205,7 @@ class _MenupageState extends State<Menupage> {
                   onPressed: () {
                     if (textController.text.isEmpty) {
                       setState(() {
-                        status =
-                            "Please enter your name";
+                        status = "Please enter your name";
                       });
                       Future.delayed(const Duration(seconds: 2), () {
                         setState(() {
@@ -241,6 +240,7 @@ class _MenupageState extends State<Menupage> {
   @override
   Widget build(BuildContext context) {
     double screenwidth = MediaQuery.of(context).size.width;
+    double screenheight = MediaQuery.of(context).size.height;
     Color col = fgColor;
     return Scaffold(
         backgroundColor: bgColor,
@@ -269,7 +269,7 @@ class _MenupageState extends State<Menupage> {
             children: <Widget>[
               // Smaller DrawerHeader
               SizedBox(
-                height: screenwidth*0.35, // Adjust the height here
+                height: screenwidth * 0.35, // Adjust the height here
                 child: DrawerHeader(
                     decoration: BoxDecoration(
                       color: fgColor,
@@ -278,7 +278,7 @@ class _MenupageState extends State<Menupage> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           CircleAvatar(
-                            radius:35,
+                            radius: 35,
                             foregroundImage: AssetImage(
                                 'assets/images/avatar/${HomePage.avatar}.png'), // Replace with your logo path
                           ),
@@ -376,9 +376,10 @@ class _MenupageState extends State<Menupage> {
                     )),
                 onTap: () {
                   Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) =>  const SupportFeedbackPage())
-                  ); // Add navigation or other functionality here
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) =>
+                              const SupportFeedbackPage())); // Add navigation or other functionality here
                   //Navigator.pop(context);
                 },
               ),
@@ -420,7 +421,7 @@ class _MenupageState extends State<Menupage> {
                         "Enter Quick Play, choose a topic, and challenge an AI host in an \texciting and fun single-player quiz!",
                     buttonText: "PLAY NOW",
                     loc: 'assets/images/menu1.svg',
-                    size: screenwidth * 0.00065,
+                    size: screenwidth * 0.0006,
                     bg: wht,
                     fg: col,
                   ),
@@ -431,10 +432,10 @@ class _MenupageState extends State<Menupage> {
                     context,
                     title: "CREATE ROOM",
                     description:
-                       "Create your own quiz room,invite friends,and host thrilling real-time quizzes to test participants",
-                         buttonText: "CREATE ROOM",
+                        "Create your own quiz room,invite friends,and host thrilling real-time quizzes to test participants",
+                    buttonText: "CREATE ROOM",
                     loc: 'assets/images/menu2.svg',
-                    size: screenwidth * 0.00053,
+                    size: screenwidth * 0.0005,
                     bg: col,
                     fg: wht,
                   ),
@@ -445,10 +446,10 @@ class _MenupageState extends State<Menupage> {
                     context,
                     title: "JOIN ROOM",
                     description:
-                          "Join a quiz room instantly, take on epic challenges, and compete with friends in live, real-time quizzes!",
+                        "Join a quiz room instantly, take on epic challenges, and compete with friends in live, real-time quizzes!",
                     buttonText: "JOIN A ROOM",
                     loc: 'assets/images/menu3.svg',
-                    size: screenwidth * 0.00065,
+                    size: screenwidth * 0.0006,
                     bg: wht,
                     fg: col,
                   ),
@@ -470,7 +471,6 @@ class _MenupageState extends State<Menupage> {
     double screenwidth = MediaQuery.of(context).size.width;
     return Container(
       width: screenwidth * 0.9,
-      
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(35),
@@ -508,7 +508,8 @@ class _MenupageState extends State<Menupage> {
                       if (buttonText == "PLAY NOW") {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => const Quickplay()),
+                          MaterialPageRoute(
+                              builder: (context) => const Quickplay()),
                         );
                       } else if (buttonText == "CREATE ROOM") {
                         Navigator.push(
